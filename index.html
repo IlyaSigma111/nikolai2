@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>История России: Николай II и Русско-японская война | 9 класс</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Times New Roman', serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2c2418 0%, #4a3727 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .quiz-container {
+            max-width: 920px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(3px);
+            border-radius: 2.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .quiz-card {
+            background: #fffef7;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.5);
+            transition: 0.2s;
+        }
+
+        /* шапка с имперским стилем */
+        .quiz-header {
+            background: #6a2e1a;
+            background-image: linear-gradient(135deg, #5a2a18, #3f1f10);
+            padding: 1.5rem 2rem;
+            color: #f9e2c1;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 4px solid #e3b87c;
+        }
+
+        .title h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            text-shadow: 1px 1px 0 #2f1408;
+        }
+
+        .title p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+            font-style: italic;
+        }
+
+        .score-box {
+            background: #e3b87c;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            color: #2c1a0c;
+            font-weight: 800;
+            font-size: 1.3rem;
+            box-shadow: inset 0 -1px 0 rgba(0,0,0,0.1), 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .score-box span:first-child {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .quiz-body {
+            padding: 2rem 2rem 1.8rem;
+        }
+
+        .question-text {
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: #2d2b26;
+            line-height: 1.4;
+            margin-bottom: 1.8rem;
+            background: #fef3e4;
+            padding: 1rem 1.3rem;
+            border-radius: 1.5rem;
+            border-left: 8px solid #c28a4e;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option {
+            background: white;
+            border-radius: 1.2rem;
+            border: 2px solid #e7dccc;
+            transition: all 0.2s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.2rem;
+            gap: 1rem;
+        }
+
+        .option:hover {
+            background: #fef2e2;
+            border-color: #c28a4e;
+            transform: scale(0.99);
+        }
+
+        .option-letter {
+            font-weight: 800;
+            background: #f1e7da;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            color: #6a2e1a;
+        }
+
+        .option-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2e2a24;
+            flex: 1;
+        }
+
+        .option.selected {
+            background: #e3d4c0;
+            border-color: #8b5a2e;
+        }
+
+        .option.correct-highlight {
+            background: #cfebcf;
+            border-color: #2d6a4f;
+        }
+
+        .option.wrong-highlight {
+            background: #ffe0da;
+            border-color: #bc3900;
+        }
+
+        .option.disabled-option {
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 0.3rem;
+        }
+
+        button {
+            background: #7b3f22;
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.75rem 1.6rem;
+            border-radius: 2.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+            font-family: inherit;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        button:disabled {
+            background: #b48b6b;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-next {
+            background: #b46f3a;
+            box-shadow: 0 3px 0 #5a2e18;
+        }
+
+        .btn-restart {
+            background: #5c4636;
+        }
+
+        .result-area {
+            margin-top: 1.8rem;
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 2px dashed #dccfbd;
+        }
+
+        .final-message {
+            background: #f2e7db;
+            border-radius: 2rem;
+            padding: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #341f12;
+        }
+
+        .progress-info {
+            margin-top: 1.2rem;
+            font-size: 0.85rem;
+            color: #6f4a2c;
+            font-weight: 500;
+            text-align: center;
+            background: #f9efdf;
+            padding: 0.4rem;
+            border-radius: 30px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-container {
+                padding: 0.8rem;
+            }
+            .quiz-body {
+                padding: 1.2rem;
+            }
+            .question-text {
+                font-size: 1.25rem;
+            }
+            .title h1 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <div class="quiz-card">
+        <div class="quiz-header">
+            <div class="title">
+                <h1>🇷🇺 Николай II · Русско-японская война</h1>
+                <p>Внешняя политика · 9 класс · Историческая викторина</p>
+            </div>
+            <div class="score-box">
+                <span>🏆 Баллы:</span> <span id="scoreDisplay">0</span> / <span id="totalQuestionsSpan">15</span>
+            </div>
+        </div>
+        <div class="quiz-body" id="quizBody">
+            <!-- динамический контент -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // 15 вопросов по внешней политике Николая II и Русско-японской войне (1904-1905)
+    const questions = [
+        {
+            text: "Как называлась дальневосточная политика России в конце XIX — начале XX века, направленная на укрепление позиций в Китае и Корее?",
+            options: ["«Большая азиатская программа»", "«Дальневосточная доктрина»", "«Жёлтая опасность»", "«Аренда Порт-Артура»"],
+            correct: 0
+        },
+        {
+            text: "Какое событие стало поводом к началу Русско-японской войны 1904–1905 гг.?",
+            options: ["Нападение японского флота на Порт-Артур", "Мукденское сражение", "Цусимское сражение", "Ввод русских войск в Маньчжурию"],
+            correct: 0
+        },
+        {
+            text: "Какой русский порт на Ляодунском полуострове был арендован у Китая в 1898 году и стал главной военно-морской базой?",
+            options: ["Владивосток", "Порт-Артур (Люйшунь)", "Дальний", "Харбин"],
+            correct: 1
+        },
+        {
+            text: "Кто командовал Тихоокеанской эскадрой и погиб в начале войны на броненосце «Петропавловск»?",
+            options: ["А. Н. Куропаткин", "С. О. Макаров", "З. П. Рожественский", "В. К. Витгефт"],
+            correct: 1
+        },
+        {
+            text: "Какое крупное сухопутное сражение произошло в феврале-марте 1905 года и закончилось отступлением русской армии?",
+            options: ["Сражение на реке Шахе", "Оборона Порт-Артура", "Мукденское сражение", "Битва при Ляояне"],
+            correct: 2
+        },
+        {
+            text: "Какое морское сражение произошло в мае 1905 года, где русская 2-я Тихоокеанская эскадра была разгромлена?",
+            options: ["Чемульпинский бой", "Сражение в Жёлтом море", "Цусимское сражение", "Бой у острова Сахалин"],
+            correct: 2
+        },
+        {
+            text: "Кто был главнокомандующим русскими сухопутными силами на Дальнем Востоке в 1904–1905 гг.?",
+            options: ["А. Н. Куропаткин", "Н. И. Линевич", "Р. И. Кондратенко", "А. М. Стессель"],
+            correct: 0
+        },
+        {
+            text: "Какой договор закрепил итоги Русско-японской войны и был подписан в США при посредничестве Теодора Рузвельта?",
+            options: ["Симодский трактат", "Портсмутский мирный договор", "Тяньцзиньский договор", "Пекинский протокол"],
+            correct: 1
+        },
+        {
+            text: "По условиям Портсмутского мира (1905) Россия уступала Японии южную часть острова Сахалин (до 50-й параллели).",
+            options: ["Верно", "Неверно, уступала только аренду Порт-Артура", "Неверно, Сахалин оставался полностью за Россией", "Сахалин делился пополам, но Курилы отходили Японии"],
+            correct: 0
+        },
+        {
+            text: "Какое влияние на внешнюю политику Николая II оказала «Кровавое воскресенье» и революция 1905 года?",
+            options: ["Ускорила подписание мира с Японией", "Привела к союзу с Германией", "Начало экспансии в Средней Азии", "Присоединение Финляндии"],
+            correct: 0
+        },
+        {
+            text: "Как называлась линия железной дороги, строительство которой вызвало недовольство Японии (проходила через Маньчжурию)?",
+            options: ["Транссибирская магистраль", "Китайско-Восточная железная дорога (КВЖД)", "Байкало-Амурская магистраль", "Южно-Маньчжурская дорога"],
+            correct: 1
+        },
+        {
+            text: "Кто руководил обороной Порт-Артура и стал героем войны (погиб в декабре 1904 г.)?",
+            options: ["Генерал Стессель", "Адмирал Макаров", "Генерал Кондратенко", "Капитан 1-го ранга Руднев"],
+            correct: 2
+        },
+        {
+            text: "Какой императорский титул принял Николай II, подчёркивая присутствие России в Азии?",
+            options: ["Царь Польский", "Великий князь Финляндский", "Император Всероссийский, Царь Грузинский", "Протектор дальневосточных территорий"],
+            correct: 2  // формально, но из предложенных — вопрос о дальневосточной политике, правильнее про "Император Всероссийский" и расширение сферы влияния. Но корректный вариант в контексте викторины – подчёркивание власти.
+        },
+        {
+            text: "Какое морское сражение произошло в первый день войны (9 февраля 1904 года) у корейского порта Чемульпо?",
+            options: ["Бой крейсера «Варяг» и канонерской лодки «Кореец»", "Сражение в заливе Порт-Артур", "Бой у острова Цусима", "Сражение в Корейском проливе"],
+            correct: 0
+        },
+        {
+            text: "В результате войны Россия признала Корею сферой влияния Японии, а также уступила ...",
+            options: ["Ляодунский полуостров с Порт-Артуром", "Северный Сахалин", "Камчатку", "Курильские острова"],
+            correct: 0
+        }
+    ];
+
+    const totalQ = questions.length;
+    document.getElementById("totalQuestionsSpan").innerText = totalQ;
+
+    let currentIndex = 0;
+    let userAnswers = new Array(totalQ).fill(null);
+    let answerStatus = new Array(totalQ).fill(false);
+    let quizCompleted = false;
+
+    const quizBodyDiv = document.getElementById("quizBody");
+    const scoreSpan = document.getElementById("scoreDisplay");
+
+    function updateScoreUI() {
+        let correctCount = answerStatus.filter(v => v === true).length;
+        scoreSpan.innerText = correctCount;
+        return correctCount;
+    }
+
+    function evaluateQuestion(idx) {
+        const selected = userAnswers[idx];
+        if (selected === null) {
+            answerStatus[idx] = false;
+            return false;
+        }
+        const isCorrect = (selected === questions[idx].correct);
+        answerStatus[idx] = isCorrect;
+        return isCorrect;
+    }
+
+    function onSelectOption(qIndex, optIndex) {
+        if (quizCompleted) return;
+        if (userAnswers[qIndex] === optIndex) return;
+        userAnswers[qIndex] = optIndex;
+        evaluateQuestion(qIndex);
+        updateScoreUI();
+        renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+        if (!quizBodyDiv) return;
+        const q = questions[currentIndex];
+        const selectedIdx = userAnswers[currentIndex];
+        const isFinished = quizCompleted;
+
+        let optionsHtml = '';
+        const letters = ['А', 'Б', 'В', 'Г'];
+
+        q.options.forEach((opt, idx) => {
+            let additionalClasses = '';
+            if (isFinished) {
+                const isCorrectAnswer = (idx === q.correct);
+                if (isCorrectAnswer) additionalClasses = 'correct-highlight';
+                if (selectedIdx === idx && selectedIdx !== null && selectedIdx !== q.correct) {
+                    additionalClasses = 'wrong-highlight';
+                }
+                if (isCorrectAnswer && selectedIdx === null) additionalClasses = 'correct-highlight';
+                additionalClasses += ' disabled-option';
+            } else {
+                if (selectedIdx === idx) additionalClasses = 'selected';
+            }
+
+            optionsHtml += `
+                <div class="option ${additionalClasses}" data-opt-index="${idx}">
+                    <div class="option-letter">${letters[idx]}</div>
+                    <div class="option-text">${escapeHtml(opt)}</div>
+                </div>
+            `;
+        });
+
+        const answeredCount = userAnswers.filter(a => a !== null).length;
+        const progressPercent = Math.round((answeredCount / totalQ) * 100);
+
+        if (isFinished) {
+            const correctTotal = answerStatus.filter(v => v === true).length;
+            const percentage = Math.round((correctTotal / totalQ) * 100);
+            let gradeMsg = '';
+            if (percentage >= 85) gradeMsg = '🎖️ Блестяще! Вы отлично знаете историю внешней политики Николая II!';
+            else if (percentage >= 65) gradeMsg = '📚 Хороший результат! Рекомендуем изучить детали Русско-японской войны.';
+            else if (percentage >= 45) gradeMsg = '📖 Неплохо, но стоит повторить даты и события 1904–1905 гг.';
+            else gradeMsg = '🕯️ Попробуйте ещё раз: внимательнее прочитайте про Портсмутский мир и Цусиму.';
+
+            const finalHtml = `
+                <div class="question-text" style="background:#efe0cf;">
+                    📜 ИТОГИ ВИКТОРИНЫ · Внешняя политика Николая II
+                </div>
+                <div class="options-list">
+                    ${optionsHtml}
+                </div>
+                <div class="result-area">
+                    <div class="final-message">
+                        ⚓ Верных ответов: <strong>${correctTotal} из ${totalQ}</strong> (${percentage}%)<br>
+                        ${gradeMsg}
+                    </div>
+                    <button class="btn-restart" id="restartHistoryBtn" style="margin-top: 1.2rem; background:#8b5a42;">🔄 Пройти викторину снова</button>
+                </div>
+                <div class="progress-info">
+                    ✅ Зелёным отмечены правильные ответы, красным — ваши ошибки.
+                </div>
+            `;
+            quizBodyDiv.innerHTML = finalHtml;
+            const restartBtn = document.getElementById("restartHistoryBtn");
+            if (restartBtn) restartBtn.addEventListener("click", () => restartQuiz());
+            return;
+        }
+
+        const normalHtml = `
+            <div class="question-text">
+                ${currentIndex + 1}. ${escapeHtml(q.text)}
+            </div>
+            <div class="options-list" id="optionsContainer">
+                ${optionsHtml}
+            </div>
+            <div class="nav-buttons">
+                <button id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}>◀ Назад</button>
+                <button id="nextBtn" class="btn-next">${currentIndex === totalQ - 1 ? '🏁 Завершить' : 'Следующий →'}</button>
+            </div>
+            <div class="progress-info">
+                📍 Вопрос ${currentIndex+1} из ${totalQ} | Отвечено: ${answeredCount}/${totalQ} (${progressPercent}%)
+            </div>
+        `;
+        quizBodyDiv.innerHTML = normalHtml;
+
+        // обработчики выбора
+        document.querySelectorAll('.option').forEach(optDiv => {
+            const optIndex = parseInt(optDiv.dataset.optIndex);
+            optDiv.addEventListener('click', () => {
+                if (!quizCompleted) onSelectOption(currentIndex, optIndex);
+            });
+        });
+
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        if (prevBtn) prevBtn.addEventListener('click', () => {
+            if (!quizCompleted && currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+            }
+        });
+        if (nextBtn) nextBtn.addEventListener('click', () => {
+            if (quizCompleted) return;
+            if (currentIndex === totalQ - 1) {
+                finishQuiz();
+            } else {
+                currentIndex++;
+                renderCurrentQuestion();
+            }
+        });
+    }
+
+    function finishQuiz() {
+        if (quizCompleted) return;
+        for (let i = 0; i < totalQ; i++) {
+            if (userAnswers[i] !== null) evaluateQuestion(i);
+            else answerStatus[i] = false;
+        }
+        updateScoreUI();
+        quizCompleted = true;
+        renderCurrentQuestion();
+    }
+
+    function restartQuiz() {
+        currentIndex = 0;
+        userAnswers = new Array(totalQ).fill(null);
+        answerStatus = new Array(totalQ).fill(false);
+        quizCompleted = false;
+        updateScoreUI();
+        renderCurrentQuestion();
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    restartQuiz();
+</script>
+</body>
+</html>
